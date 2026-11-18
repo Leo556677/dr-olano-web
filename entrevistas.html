@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Entrevistas por servicio · Dr. Olano</title>
+<style>
+:root{
+  --bg:#eef7f8; --card:#ffffff; --ink:#0f2c46; --muted:#5c7387;
+  --tq:#12a7a0; --tq-d:#0c817b; --bl:#1d4e89; --line:#d5e5e8; --soft:#e3f4f3;
+  --warn:#fff4dc; --warn-ink:#7a5200;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.4}
+body{min-height:100vh;min-height:100dvh}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.wrap{max-width:760px;margin:0 auto;padding:18px 16px calc(120px + env(safe-area-inset-bottom))}
+header.top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--tq),var(--bl));
+  display:grid;place-items:center;flex:none}
+.logo svg{width:22px;height:22px}
+.top h1{font-size:17px;margin:0;line-height:1.15}
+.top small{display:block;color:var(--muted);font-size:12.5px;font-weight:500}
+.crumbs{margin-left:auto}
+.home-btn{padding:8px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:600}
+
+h2.title{font-size:22px;margin:6px 0 4px}
+p.lead{margin:0 0 16px;color:var(--muted);font-size:15px}
+
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:560px){.grid{grid-template-columns:1fr 1fr}}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;text-align:left;
+  display:flex;flex-direction:column;gap:4px;min-height:96px;position:relative;overflow:hidden;
+  transition:transform .12s, box-shadow .2s, border-color .2s}
+.svc:active,.pressed{transform:scale(.97);border-color:var(--tq);box-shadow:0 0 0 4px rgba(18,167,160,.22)}
+.svc b{font-size:18px}
+.svc span{color:var(--muted);font-size:14px}
+.svc::after{content:"";position:absolute;right:-18px;top:-18px;width:70px;height:70px;border-radius:50%;
+  background:var(--soft)}
+.svc .arrow{position:absolute;right:16px;bottom:14px;color:var(--tq-d);font-weight:700}
+
+.check{background:var(--warn);color:var(--warn-ink);border-radius:18px;padding:14px 16px;margin:0 0 16px;font-size:14.5px}
+.check b{display:block;margin-bottom:6px}
+.check label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer}
+.check input{width:20px;height:20px;margin-top:1px;accent-color:var(--tq-d);flex:none}
+
+.stage{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px;text-align:left;
+  width:100%;display:flex;gap:14px;align-items:center;margin-bottom:12px;transition:transform .12s, box-shadow .2s}
+.stage:active,.stage.pressed{transform:scale(.98);box-shadow:0 0 0 4px rgba(18,167,160,.22)}
+.stage .n{width:40px;height:40px;border-radius:50%;background:var(--soft);color:var(--tq-d);display:grid;
+  place-items:center;font-weight:800;flex:none}
+.stage b{font-size:17px;display:block}
+.stage span{color:var(--muted);font-size:14px}
+
+.prog{display:flex;gap:5px;margin:2px 0 14px}
+.prog i{flex:1;height:6px;border-radius:6px;background:var(--line)}
+.prog i.on{background:var(--tq)}
+.prog i.cur{background:var(--bl)}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  color:var(--tq-d);background:var(--soft);border-radius:999px;padding:5px 11px;margin-bottom:12px}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:22px 20px;margin-bottom:14px;
+  box-shadow:0 8px 24px rgba(15,44,70,.06)}
+.q{font-size:25px;line-height:1.25;font-weight:700;margin:0}
+@media(min-width:700px){.q{font-size:30px}}
+.note{background:var(--warn);color:var(--warn-ink);border-radius:14px;padding:10px 13px;font-size:14px;margin-top:14px}
+.photo{border-radius:20px;border:2px dashed var(--tq);padding:22px 18px;background:var(--soft);text-align:center}
+.photo svg{width:44px;height:44px;margin-bottom:6px}
+.photo p{margin:0;font-size:21px;font-weight:700;line-height:1.3}
+.photo small{display:block;margin-top:8px;color:var(--muted);font-size:14px}
+
+.hint{font-size:14px;color:var(--muted);margin:16px 0 8px;font-weight:600}
+.chips{display:flex;flex-direction:column;gap:9px}
+.chip{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:13px 15px;text-align:left;
+  font-size:15.5px;font-weight:600;transition:transform .1s, border-color .15s, background .15s}
+.chip:active{transform:scale(.98)}
+.chip.sel{border-color:var(--tq);background:var(--soft)}
+.follow{margin-top:12px;border-radius:18px;background:linear-gradient(135deg,var(--bl),#164370);color:#fff;
+  padding:16px 18px;animation:pop .28s ease}
+.follow small{display:block;opacity:.8;font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:5px}
+.follow p{margin:0;font-size:20px;font-weight:600;line-height:1.3}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.nav{position:fixed;left:0;right:0;bottom:0;background:rgba(238,247,248,.94);backdrop-filter:blur(8px);
+  border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom));z-index:5}
+.nav .in{max-width:760px;margin:0 auto;display:flex;gap:10px}
+.btn{border-radius:18px;padding:16px 18px;font-weight:800;font-size:17px;transition:transform .1s, box-shadow .2s;
+  display:flex;align-items:center;justify-content:center;gap:8px}
+.btn:active,.btn.pressed{transform:scale(.96)}
+.btn.back{background:var(--card);border:1.5px solid var(--line);flex:0 0 34%}
+.btn.next{flex:1;background:var(--tq);color:#fff;animation:pulse 1.5s ease-in-out infinite}
+.btn.next:active{background:var(--tq-d)}
+.btn.next.quiet{animation:none}
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(18,167,160,.55);transform:scale(1)}
+  50%{box-shadow:0 0 0 12px rgba(18,167,160,0);transform:scale(1.025)}
+  100%{box-shadow:0 0 0 0 rgba(18,167,160,0);transform:scale(1)}
+}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.done{text-align:center;padding:30px 10px}
+.done .ok{width:72px;height:72px;border-radius:50%;background:var(--tq);display:grid;place-items:center;margin:0 auto 14px}
+.done .ok svg{width:38px;height:38px}
+.done h2{margin:0 0 6px;font-size:24px}
+.done p{color:var(--muted);margin:0 0 20px}
+.row{display:flex;flex-direction:column;gap:10px;max-width:420px;margin:0 auto}
+.row .btn{background:var(--card);border:1.5px solid var(--line)}
+.row .btn.main{background:var(--tq);color:#fff;border-color:var(--tq)}
+.foot{margin-top:22px;font-size:12.5px;color:var(--muted);text-align:center}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+    </div>
+    <h1>Entrevistas por servicio<small>Jornada · Dr. Olano</small></h1>
+    <div class="crumbs"><button class="home-btn hide" id="homeBtn">Inicio</button></div>
+  </header>
+  <main id="app"></main>
+</div>
+<div class="nav hide" id="nav"><div class="in">
+  <button class="btn back" id="btnBack">Atrás</button>
+  <button class="btn next" id="btnNext">Siguiente</button>
+</div></div>
+
+<script>
+/* ============ CONTENIDO ============ */
+var GEN = {
+  antes:"Cuando ya todo haya salido bien, ¿qué es lo primero que vas a hacer?",
+  durante:"Tómate un ratito… ¿qué quieres recordar de hoy?",
+  despues:"Completa la frase: «Lo que más me gustó fue…»",
+  seguimiento:"¿Qué es lo primero que le contarías a alguien de confianza?"
+};
+var STAGES = [
+  {id:"antes",n:1,t:"Antes",s:"En el consultorio, antes de pasar a la operación"},
+  {id:"durante",n:2,t:"Durante",s:"Solo fotos, y dos preguntas en la puerta. Nada de video adentro"},
+  {id:"despues",n:3,t:"Después",s:"Ya despierta, en recuperación, tranquila"},
+  {id:"seguimiento",n:4,t:"Seguimiento · 2 semanas",s:"Para volver a grabar cuando ya se nota más el cambio"}
+];
+
+function antes3(){return {q:"¿Cómo te imaginas dentro de unos meses, cuando ya te hayas recuperado?",
+ r:[["Responde con emoción","¿Qué es lo que más ganas tienes de que pase?"],
+    ["Responde algo práctico","¿Qué es lo primero que vas a hacer?"],
+    ["Responde con humor","Jaja, ¿y qué te dirías ahorita para darte ánimo?"]]};}
+function desp3(){return {q:"¿Qué le dirías a alguien que quiere operarse pero tiene dudas?",
+ r:[["Da un consejo","¿Qué dudas tenías tú antes, y cómo se te pasaron?"],
+    ["Agradece al equipo","¿A quién del equipo quieres agradecerle?"],
+    ["Se queda corta","Completa la frase: «Si pudiera hablar conmigo antes de operarme, me diría…»"]]};}
+function cierreAntes(){return {q:"Para terminar: ¿qué nos vas a contar cuando todo esto pase?",final:true,
+ nota:"Última pregunta. Su respuesta tiene que poder unirse con la primera frase del video."};}
+function cierreDesp(txt){return {q:txt,final:true,
+ nota:"Última pregunta. Su respuesta tiene que poder unirse con la primera frase del video."};}
+function puerta(){return {q:"(A la paciente, en la puerta) ¿Cómo te sientes ahora que ya vamos a empezar?",
+ r:[["Nervios","¿Y qué es lo que te tranquiliza?"],
+    ["Confianza","¿Por qué sientes esa confianza?"],
+    ["Se queda callada","Respira tranquila… ¿qué quieres recordar de este momento?"]]};}
+function seg(extra){return [
+ {q:"¿Qué ha cambiado desde que te operaste?",
+  r:[["Ya nota cambios","¿Qué fue lo primero que notaste?"],
+     ["Todavía hay hinchazón","¿Cómo llevas la espera?"],
+     ["Otros se lo comentan","¿Qué te han dicho las personas que te conocen?"]],nota:extra},
+ {q:"¿Qué es lo que más estás disfrutando en estos días?",
+  r:[["Habla de su rutina","¿Qué hiciste esta semana que antes no hacías?"],
+     ["Habla de cómo se siente","¿Cuándo lo notas más?"],
+     ["Habla del cuidado","¿Qué parte del cuidado te dio más tranquilidad?"]]},
+ cierreDesp("Si pudieras hablarle a la persona que eras antes de operarte, ¿qué le dirías?")];}
+function cuerpoAnimo(){return {q:"¿Cómo te sientes ahora, del cuerpo y del ánimo?",
+ r:[["Cansancio","¿Qué necesitas para descansar bien hoy?"],
+    ["Contenta o contento","¿Qué fue lo que más te gustó de todo el proceso?"],
+    ["Molestia","¿Cómo te han tratado aquí?"]]};}
+
+var SVCS = [
+ {id:"rino",t:"Rinoplastía",s:"Nariz",
+  antes:[
+   {q:"Cuéntame, ¿hace cuánto piensas en operarte la nariz?",
+    r:[["Dice que hace años","¿Y qué pasó para que hoy sí te animes?"],
+       ["Dice que no respira bien","¿Y cuándo te molesta más?"],
+       ["Habla de cómo se ve o de las fotos","¿Cómo te gustaría sentirte cuando te tomes una foto?"]]},
+   {q:"¿Qué es lo que más te preocupa?",
+    r:[["Miedo o nervios","¿Y qué te ayudó a tranquilizarte?"],
+       ["Cómo va a quedar","¿Qué es lo que más te gustaría que te explique otra vez?"],
+       ["Su familia o su pareja","¿Y qué te dijeron cuando les contaste?"]]},
+   antes3(),cierreAntes()],
+  durante:[
+   {foto:"Manos con guantes y los instrumentos sobre la mesa limpia.",tip:"Sin rostro y sin sangre. Primer plano."},
+   {foto:"El equipo de espaldas, lavándose las manos.",tip:"Que nadie salga de frente."},
+   {foto:"La paciente caminando a la sala, de espaldas o con gorro.",tip:"Solo si ella está de acuerdo."},
+   {dec:"Cuéntales: ¿qué es lo que más cuidas cuando alguien viene a operarse la nariz?",tip:"Una sola toma, sin entrevistador. Habla natural, como si le contaras a una paciente. Sin prometer resultados."},
+   puerta()],
+  despues:[
+   {q:"¿Qué sentiste cuando te viste en el espejo?",
+    nota:"Hoy hay hinchazón y férula. No prometas el resultado final: el cambio completo se ve con las semanas.",
+    r:[["Mucha emoción","¿Qué fue lo primero que pensaste?"],
+       ["Alivio","¿Qué cosa ya no querías seguir aguantando?"],
+       ["Duda por la hinchazón","¿Qué te gustaría saber de cómo va a ir cambiando?"]]},
+   cuerpoAnimo(),desp3(),
+   cierreDesp("Ahora que ya pasó, ¿cómo te imaginas dentro de unas semanas?")],
+  seguimiento:seg("Rinoplastía: aquí ya se nota más el cambio. Habla de cómo va, no de perfección.")},
+
+ {id:"blefs",t:"Blefaroplastía superior",s:"Párpados de arriba",
+  antes:[
+   {q:"Cuéntame, ¿desde cuándo te molestan tus párpados?",
+    r:[["Dice que se ve cansada","¿Cuándo se nota más?"],
+       ["Siente pesadez o no ve bien","¿Y eso cómo te afecta en el día?"],
+       ["Habla de maquillaje o de cómo se ve","¿Cómo te gustaría verte cuando te mires al espejo?"]]},
+   {q:"¿Qué es lo que más te preocupa de operarte los ojos?",
+    r:[["Miedo o nervios","¿Qué parte de la operación te da más miedo?"],
+       ["Que se vea natural","¿Qué es para ti verte natural?"],
+       ["Su familia o su pareja","¿Y qué te dijeron cuando les contaste?"]]},
+   antes3(),cierreAntes()],
+  durante:[
+   {foto:"Instrumentos pequeños sobre la mesa limpia.",tip:"Primer plano, sin rostro."},
+   {foto:"La luz de la sala y la mesa lista, sin nadie.",tip:"Sin pacientes en la foto."},
+   {foto:"El equipo de espaldas conversando antes de empezar.",tip:"Que nadie salga de frente."},
+   {dec:"Cuéntales: ¿por qué los párpados son una zona tan delicada y qué es lo que más cuidas ahí?",tip:"Una sola toma, sin entrevistador. Habla natural, como si le contaras a una paciente. Sin prometer resultados."},
+   puerta()],
+  despues:[
+   {q:"¿Qué viste cuando te miraste en el espejo?",
+    nota:"Puede haber hinchazón, es normal. La foto va sin retoque y sin prometer el resultado final.",
+    r:[["Cuenta cómo ve sus ojos","¿Cómo sientes tu mirada ahora?"],
+       ["Se sorprende","¿Qué esperabas ver y qué viste?"],
+       ["Molestia o hinchazón","¿Qué es lo que más te molesta ahorita?"]]},
+   {q:"¿Qué cosas de tu día a día te hacían pensar en operarte?",
+    r:[["El maquillaje","¿Cómo te imaginas maquillándote ahora?"],
+       ["El cansancio","¿Cómo te imaginas tus mañanas ahora?"],
+       ["Los comentarios de otros","¿Cómo te caían esos comentarios?"]]},
+   desp3(),
+   cierreDesp("Ahora que ya pasó, ¿qué esperas notar en las próximas semanas?")],
+  seguimiento:seg("Párpados: la recuperación es más corta. Que cuente su rutina, no que se compare.")},
+
+ {id:"blefi",t:"Blefaroplastía inferior",s:"Párpados de abajo",
+  antes:[
+   {q:"Cuéntame, ¿qué es lo que más notas cuando te miras en las mañanas?",
+    r:[["Habla de bolsitas u ojeras","¿Hace cuánto vives con eso?"],
+       ["Dice que se ve cansada","¿Y qué te dicen las personas que te conocen?"],
+       ["Habla de maquillaje","¿Qué te gustaría poder hacer con menos maquillaje?"]]},
+   {q:"¿Qué es lo que más dudas te da?",
+    r:[["Miedo o nervios","¿Y qué te ayudó a calmarte?"],
+       ["Cómo va a quedar","¿Cómo te imaginas tu mirada después?"],
+       ["Su familia o su pareja","¿Y qué te dijeron cuando les contaste?"]]},
+   antes3(),cierreAntes()],
+  durante:[
+   {foto:"Instrumentos pequeños sobre la mesa limpia.",tip:"Primer plano, sin rostro."},
+   {foto:"La paciente caminando a la sala, de espaldas.",tip:"Solo si ella está de acuerdo."},
+   {foto:"Manos del equipo preparando la sala.",tip:"Sin sangre y sin nada abierto a la vista."},
+   {dec:"Cuéntales: ¿qué es lo que quieres cuidar en la mirada de cada paciente?",tip:"Una sola toma, sin entrevistador. Habla natural, como si le contaras a una paciente. Sin prometer resultados."},
+   puerta()],
+  despues:[
+   {q:"¿Cómo sientes tu mirada ahora?",
+    nota:"Puede haber hinchazón y moretones, es normal. Sin retoque y sin prometer el resultado final.",
+    r:[["Cuenta lo que ve","¿Qué fue lo que más te llamó la atención?"],
+       ["Se siente rara o hinchada","¿Qué te preocupa de estos días?"],
+       ["Alivio","¿Qué era lo que ya no querías ver cada mañana?"]]},
+   {q:"¿Cómo te imaginas tus mañanas de ahora en adelante?",
+    r:[["Habla del maquillaje","¿Qué vas a hacer diferente?"],
+       ["Habla de cómo se siente","¿Qué te gustaría que los demás noten en ti?"],
+       ["Habla de la recuperación","¿Qué cuidados te van a ayudar más?"]]},
+   desp3(),
+   cierreDesp("Ahora que ya pasó, ¿qué esperas notar en las próximas semanas?")],
+  seguimiento:seg("Párpados de abajo: al inicio hay moretones. No grabes sin su permiso.")},
+
+ {id:"selfie",t:"Selfie",s:"Mandíbula y papada más definidas",
+  antes:[
+   {q:"Cuéntame, ¿por qué quisiste marcar más tu mandíbula y tu papada?",
+    r:[["Habla de fotos o selfies","¿Cómo te gustaría verte en una selfie?"],
+       ["Habla de cambios con el tiempo","¿Desde cuándo lo notaste?"],
+       ["Dice que por curiosidad","¿Qué fue lo que te llamó la atención de este tratamiento?"]]},
+   {q:"¿Qué es lo que más dudas te da de este tratamiento?",
+    r:[["Dolor o molestias","¿Qué es lo que más te preocupa de la recuperación?"],
+       ["Cómo va a quedar","¿Cómo te gustaría que se vea?"],
+       ["El tiempo","¿Cómo te estás organizando para estos días?"]]},
+   antes3(),cierreAntes()],
+  durante:[
+   {foto:"Marcador y gasas sobre la mesa, sin rostro.",tip:"Primer plano."},
+   {foto:"La camilla lista, sin nadie.",tip:"Sin pacientes en la foto."},
+   {foto:"Manos con guantes del equipo preparando todo.",tip:"Sin sangre y sin nada abierto a la vista."},
+   {dec:"Cuéntales, con palabras fáciles: ¿qué hace este tratamiento?",tip:"Una sola toma, sin entrevistador. Habla natural, como si le contaras a una paciente. Sin prometer resultados."},
+   puerta()],
+  despues:[
+   {q:"¿Qué notaste cuando te miraste de frente y de costado?",
+    nota:"Puede haber hinchazón, es normal. Sin retoque y sin prometer el resultado final.",
+    r:[["Habla de la mandíbula","¿Qué parte de tu cara te llamó más la atención?"],
+       ["Habla de la papada","¿Cómo te imaginas tomándote una selfie ahora?"],
+       ["Habla de la hinchazón","¿Qué te preocupa de los próximos días?"]]},
+   {q:"¿Cuándo, en tu día, pensabas en esto?",
+    r:[["En fotos o videollamadas","¿Cómo te sientes ahora frente a la cámara?"],
+       ["Frente al espejo","¿Qué sientes distinto al mirarte?"],
+       ["Por comentarios de otros","¿Cómo te hacían sentir?"]]},
+   desp3(),
+   cierreDesp("Ahora que ya pasó, ¿cómo te imaginas tu próxima selfie?")],
+  seguimiento:seg("Selfie: pide una foto sencilla, con su permiso, sin filtros ni retoque.")},
+
+ {id:"mand",t:"Afinamiento de mandíbula",s:"Forma de la cara",
+  antes:[
+   {q:"Cuéntame, ¿cómo te gustaría verte cuando te mires al espejo?",
+    r:[["Quiere facciones más marcadas","¿Qué parte de tu cara te gusta y quisieras resaltar?"],
+       ["Quiere más equilibrio","¿Qué es para ti que tu cara se vea bien equilibrada?"],
+       ["Quiere sentirse cómoda o cómodo","¿Qué es lo que ya no quieres pensar cuando te miras?"]]},
+   {q:"¿Qué es lo que más te hizo pensar antes de decidirte?",
+    r:[["Miedo o nervios","¿Y qué te ayudó a calmarte?"],
+       ["Que se vea natural","¿Cómo te imaginas tu cara después?"],
+       ["Su familia o su pareja","¿Y qué te dijeron cuando les contaste?"]]},
+   antes3(),cierreAntes()],
+  durante:[
+   {foto:"Instrumentos sobre la mesa limpia, primer plano.",tip:"Sin rostro y sin sangre."},
+   {foto:"El equipo de espaldas preparando la sala.",tip:"Que nadie salga de frente."},
+   {foto:"La paciente caminando a la sala, de espaldas.",tip:"Solo si ella está de acuerdo."},
+   {dec:"Cuéntales: ¿cómo decides cuánto afinar en cada cara?",tip:"Una sola toma, sin entrevistador. Habla natural, como si le contaras a una paciente. Sin prometer resultados."},
+   puerta()],
+  despues:[
+   {q:"¿Qué notas en la forma de tu cara ahora?",
+    nota:"Puede haber hinchazón, es normal. Sin retoque y sin prometer el resultado final.",
+    r:[["Cuenta lo que ve","¿Qué fue lo primero que te llamó la atención?"],
+       ["Habla de la hinchazón","¿Qué te preocupa de las próximas semanas?"],
+       ["Mucha emoción","¿Qué fue lo primero que sentiste?"]]},
+   cuerpoAnimo(),desp3(),
+   cierreDesp("Ahora que ya pasó, ¿qué esperas ver en las próximas semanas?")],
+  seguimiento:seg("Mandíbula: el cambio se ve más claro con el tiempo.")},
+
+ {id:"lift",t:"Lifting de rostro",s:"Cara y cuello",
+  antes:[
+   {q:"Cuéntame, ¿qué te hizo decir «quiero verme como me siento»?",
+    r:[["Habla de los años","¿Qué cambios fuiste notando con el tiempo?"],
+       ["Habla de una nueva etapa","¿Qué se viene en esta etapa de tu vida?"],
+       ["Habla de cansancio o de su expresión","¿Qué te dicen que no va con cómo te sientes?"]]},
+   {q:"¿Qué preguntas tenías antes de decidirte?",
+    r:[["Tenía dudas de seguridad","¿Qué fue lo que más te tranquilizó?"],
+       ["Tenía dudas de cómo va a quedar","¿Qué es para ti verte natural?"],
+       ["Tenía dudas de la recuperación","¿Cómo te estás organizando para estos días?"]]},
+   antes3(),cierreAntes()],
+  durante:[
+   {foto:"Instrumentos de cirugía sobre la mesa limpia.",tip:"Primer plano, sin rostro y sin sangre."},
+   {foto:"La sala preparada, sin nadie.",tip:"Sin pacientes en la foto."},
+   {foto:"El equipo de espaldas, listo para empezar.",tip:"Que nadie salga de frente."},
+   {dec:"Cuéntales: ¿qué es lo primero que miras cuando evalúas una cara para un lifting?",tip:"Una sola toma, sin entrevistador. Habla natural, como si le contaras a una paciente. Sin prometer resultados."},
+   puerta()],
+  despues:[
+   {q:"¿Qué viste cuando te miraste al espejo?",
+    nota:"Hay hinchazón y vendaje. No prometas el resultado final: se ve mejor con las semanas.",
+    r:[["Mucha emoción","¿Qué fue lo primero que pensaste?"],
+       ["Alivio","¿Qué cosa ya no querías seguir aguantando?"],
+       ["Duda por la hinchazón","¿Qué te preocupa de las próximas semanas?"]]},
+   {q:"¿Qué es lo que ahora tienes ganas de hacer y hace tiempo no hacías?",
+    r:[["Habla de salir o de eventos","¿Qué evento tienes en mente?"],
+       ["Habla de las fotos","¿Qué foto te gustaría volver a tomarte?"],
+       ["Habla de sentirse bien","Cuéntame cómo es esa sensación, con tus palabras."]]},
+   desp3(),
+   cierreDesp("Ahora que ya pasó, ¿qué esperas de las próximas semanas?")],
+  seguimiento:seg("Lifting: el resultado se nota mejor con las semanas. Habla de cómo va, no de perfección.")}
+];
+
+/* ============ MOTOR ============ */
+var app=document.getElementById("app"), nav=document.getElementById("nav"),
+    bBack=document.getElementById("btnBack"), bNext=document.getElementById("btnNext"),
+    homeBtn=document.getElementById("homeBtn");
+var st={view:"home",svc:null,stage:null,i:0,steps:[],sel:{},checks:{}};
+var ICON_CAM='<svg viewBox="0 0 24 24" fill="none" stroke="#0c817b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-2h6l2 2h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+var ICON_MIC='<svg viewBox="0 0 24 24" fill="none" stroke="#0c817b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+var ICON_OK='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+function svc(id){for(var i=0;i<SVCS.length;i++)if(SVCS[i].id===id)return SVCS[i];}
+function stg(id){for(var i=0;i<STAGES.length;i++)if(STAGES[i].id===id)return STAGES[i];}
+function press(el){el.classList.add("pressed");setTimeout(function(){el.classList.remove("pressed")},180);}
+
+function home(){
+  st.view="home";nav.classList.add("hide");homeBtn.classList.add("hide");
+  var h='<h2 class="title">¿Qué servicio vas a grabar?</h2><p class="lead">Toca uno y te voy dando las preguntas una por una.</p><div class="grid">';
+  SVCS.forEach(function(s){h+='<button class="svc" data-svc="'+s.id+'"><b>'+s.t+'</b><span>'+s.s+'</span><span class="arrow">Elegir →</span></button>';});
+  h+='</div><p class="foot">Solo mayores de 18 · con permiso firmado antes de publicar</p>';
+  app.innerHTML=h;window.scrollTo(0,0);
+}
+function stages(){
+  st.view="stages";nav.classList.add("hide");homeBtn.classList.remove("hide");
+  var s=svc(st.svc);
+  var h='<h2 class="title">'+s.t+'</h2><p class="lead">¿Qué etapa vas a grabar?</p>';
+  h+='<div class="check"><b>Antes de grabar</b>';
+  ["Consentimiento firmado por la paciente","Mayor de 18 años","No prometer resultados","Fotos sin retoque"].forEach(function(t,i){
+    var k=st.svc+"_"+i;h+='<label><input type="checkbox" data-chk="'+k+'"'+(st.checks[k]?" checked":"")+'><span>'+t+'</span></label>';});
+  h+='</div>';
+  STAGES.forEach(function(g){h+='<button class="stage" data-stage="'+g.id+'"><span class="n">'+g.n+'</span><span><b>'+g.t+'</b><span>'+g.s+'</span></span></button>';});
+  app.innerHTML=h;window.scrollTo(0,0);
+}
+function openStage(id){
+  st.stage=id;st.i=0;st.sel={};
+  st.steps=svc(st.svc)[id];
+  step();
+}
+function step(){
+  st.view="step";nav.classList.remove("hide");homeBtn.classList.remove("hide");
+  var s=st.steps[st.i],total=st.steps.length,g=stg(st.stage);
+  var h='<div class="prog">';
+  for(var k=0;k<total;k++)h+='<i class="'+(k<st.i?"on":(k===st.i?"cur":""))+'"></i>';
+  h+='</div><span class="tag">'+svc(st.svc).t+' · '+g.t+' · '+(st.i+1)+'/'+total+'</span>';
+  if(s.dec){
+    h+='<div class="photo">'+ICON_MIC+'<p>A cámara: '+s.dec+'</p><small>'+s.tip+'</small></div>';
+  }else if(s.foto){
+    h+='<div class="photo">'+ICON_CAM+'<p>Foto: '+s.foto+'</p><small>'+s.tip+'</small></div>';
+    h+='<div class="note">Nada de video adentro de la sala. Si hay duda, no se toma.</div>';
+  }else{
+    h+='<div class="qcard"><p class="q">'+s.q+'</p>';
+    if(s.nota)h+='<div class="note">'+s.nota+'</div>';
+    h+='</div>';
+    if(s.r){
+      h+='<div class="hint">Escucha lo que responde y toca lo que más se parezca:</div><div class="chips">';
+      var all=s.r.concat([["Respuesta corta o silencio",GEN[st.stage]]]);
+      all.forEach(function(c,ci){h+='<button class="chip'+(st.sel[st.i]===ci?" sel":"")+'" data-chip="'+ci+'">'+c[0]+'</button>';});
+      h+='</div><div id="follow">';
+      if(st.sel[st.i]!==undefined){h+=followHTML(all[st.sel[st.i]][1]);}
+      h+='</div>';
+    }
+  }
+  app.innerHTML=h;window.scrollTo(0,0);
+  bBack.disabled=false;
+  bBack.textContent=(st.i===0)?"Etapas":"Atrás";
+  var last=st.i===total-1;
+  bNext.textContent=last?"Terminar":"Siguiente";
+}
+function followHTML(t){return '<div class="follow"><small>Y ahora pregúntale</small><p>'+t+'</p></div>';}
+function finish(){
+  st.view="done";nav.classList.add("hide");
+  app.innerHTML='<div class="done"><div class="ok">'+ICON_OK+'</div><h2>Listo</h2><p>'+svc(st.svc).t+' · '+stg(st.stage).t+' terminado.</p>'+
+   '<div class="row"><button class="btn main" id="nextStage">Otra etapa de este servicio</button><button class="btn" id="otherSvc">Otro servicio</button></div></div>';
+  window.scrollTo(0,0);
+}
+function next(){
+  if(st.view!=="step")return;
+  if(st.i<st.steps.length-1){st.i++;step();}else finish();
+}
+function back(){
+  if(st.view!=="step")return;
+  if(st.i>0){st.i--;step();}else stages();
+}
+
+app.addEventListener("click",function(e){
+  var t=e.target.closest("button,input");if(!t)return;
+  if(t.dataset.svc){press(t);st.svc=t.dataset.svc;setTimeout(stages,140);}
+  else if(t.dataset.stage){press(t);var sid=t.dataset.stage;setTimeout(function(){openStage(sid)},140);}
+  else if(t.dataset.chip!==undefined){
+    var ci=+t.dataset.chip,s=st.steps[st.i],all=s.r.concat([["x",GEN[st.stage]]]);
+    st.sel[st.i]=ci;
+    var chips=app.querySelectorAll(".chip");
+    for(var k=0;k<chips.length;k++)chips[k].classList.toggle("sel",k===ci);
+    document.getElementById("follow").innerHTML=followHTML(all[ci][1]);
+  }
+  else if(t.dataset.chk){st.checks[t.dataset.chk]=t.checked;}
+  else if(t.id==="nextStage"){stages();}
+  else if(t.id==="otherSvc"){home();}
+});
+bNext.addEventListener("click",function(){press(bNext);next();});
+bBack.addEventListener("click",function(){press(bBack);back();});
+homeBtn.addEventListener("click",function(){press(homeBtn);home();});
+document.addEventListener("keydown",function(e){
+  if(e.key==="ArrowRight")next();
+  if(e.key==="ArrowLeft")back();
+});
+home();
+</script>
+</body>
+</html>
