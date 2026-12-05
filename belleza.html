@@ -49,12 +49,24 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
 .beat.cut .txt .cur{display:none}
 .final{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;opacity:0;transform:translateY(12px);transition:opacity .6s,transform .6s}
 .final.on{opacity:1;transform:none}
-.doc{width:100%;max-width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:16px;border:2px solid var(--teal);box-shadow:0 10px 30px rgba(24,192,192,.25);margin-bottom:6px}
+.docw{width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:16px;border:2px solid var(--teal);box-shadow:0 10px 30px rgba(24,192,192,.25);margin-bottom:6px}
+.doc{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1);transform-origin:62% 40%}
+.final.on .doc{animation:docz 7s ease-out forwards}
+@keyframes docz{to{transform:scale(1.35)}}
 .final h1{font-family:var(--display);font-weight:800;font-size:clamp(1.4rem,6vw,1.9rem);line-height:1.08;margin:0;color:var(--tealL)}
 .final p{margin:0;color:var(--mut);font-size:.95rem}
 .btns{display:grid;gap:9px}
 .b{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:2px solid var(--teal);color:var(--fg);text-decoration:none;font-weight:800;font-size:1.05rem;border-radius:14px;padding:13px 18px;min-height:54px;opacity:0;transform:scale(.85) translateY(10px);pointer-events:none}
 .b.on{opacity:1;transform:none;pointer-events:auto;transition:opacity .35s,transform .45s cubic-bezier(.2,1.6,.4,1)}
+.b{position:relative;overflow:hidden}
+.b::after{content:"";position:absolute;top:0;left:-60%;width:35%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-20deg);opacity:0}
+.b.on::after{opacity:1;animation:shine 2.6s ease-in-out infinite}
+.b:nth-child(2)::after{animation-delay:.6s!important}.b:nth-child(3)::after{animation-delay:1.2s!important}
+@keyframes shine{0%{left:-60%}55%,100%{left:130%}}
+.b.on{animation:glow 2.2s ease-in-out infinite}
+.b:nth-child(2).on{animation-delay:.4s}.b:nth-child(3).on{animation-delay:.8s}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(24,192,192,.55)}50%{box-shadow:0 0 0 10px rgba(24,192,192,0),0 0 22px rgba(24,192,192,.35)}}
+.b.on:active{transform:scale(.97)}
 .b svg{width:22px;height:22px;fill:var(--wa);flex:none}
 .big{background:linear-gradient(135deg,#1FA855,#18C0C0);border:0;color:#04141F;font-size:1.15rem;min-height:64px}
 .big svg{fill:#04141F}
@@ -130,21 +142,20 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
 </svg>
 <div class="txt" data-t="Te ves más cansada de lo que te sientes."></div>
 </div>
-<div class="final" id="fin"><img class="doc" src="/assets/categoria-estetica-v25.webp" alt="El Dr. Olano evaluando el rostro de una paciente en su consultorio" width="1280" height="720"><h1>Se acabó. Elige lo que necesitas:</h1><p>El Dr. Olano evalúa tu caso. Tú decides.</p></div>
+<div class="final" id="fin"><div class="docw"><img class="doc" src="/assets/categoria-estetica-v25.webp" alt="El Dr. Olano evaluando el rostro de una paciente en su consultorio" width="1280" height="720"></div><h1>Se acabó. Elige lo que necesitas:</h1><p>El Dr. Olano evalúa tu caso. Tú decides.</p></div>
 </div>
 
 <div class="btns">
 <a class="b" id="s0" href="https://wa.me/51953358328?text=Hola%20Dr.%20Olano%2C%20quiero%20informaci%C3%B3n%20sobre%20limpieza%20facial%20%2B%20hidrofacial" target="_blank" rel="noopener">Limpieza facial + hidrofacial<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg></a>
 <a class="b" id="s1" href="https://wa.me/51953358328?text=Hola%20Dr.%20Olano%2C%20quiero%20informaci%C3%B3n%20sobre%20armonizaci%C3%B3n%20360" target="_blank" rel="noopener">Armonización 360<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg></a>
 <a class="b" id="s2" href="https://wa.me/51953358328?text=Hola%20Dr.%20Olano%2C%20quiero%20informaci%C3%B3n%20sobre%20botox" target="_blank" rel="noopener">Botox<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg></a>
-<a class="b big" id="s3" href="https://wa.me/51953358328?text=Hola%20Dr.%20Olano%2C%20quiero%20ver%20c%C3%B3mo%20ser%C3%ADa%20mi%20evaluaci%C3%B3n%20y%20contarles%20mi%20caso" target="_blank" rel="noopener">Mira cómo sería tu evaluación<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg></a>
 </div>
 <div class="hint">Diciembre se acaba. Escríbenos hoy y pregunta por horarios.</div>
 </div>
 
 <div class="loc">
 <h2>Dónde estamos</h2>
-<p style="margin:0">Dr. Olano · Av. Pacayal 1243, Carabayllo, Lima.<br><a href="https://www.google.com/maps/search/?api=1&query=Av.+Pacayal+1243+Carabayllo" target="_blank" rel="noopener">Abrir en Google Maps</a> · WhatsApp +51 953 358 328</p>
+<p style="margin:0">Dr. Olano · Av. Pacayal 1243, Carabayllo, Lima.<br><a href="https://maps.app.goo.gl/o8CjahdNMdwyEZvF6" target="_blank" rel="noopener">Abrir en Google Maps</a> · WhatsApp +51 953 358 328</p>
 <p class="fine">Solo mayores de 18 años. Todo procedimiento tiene riesgos, que se explican en la evaluación médica. Cada caso es distinto y los resultados no se garantizan.</p>
 </div>
 </div>
@@ -161,7 +172,7 @@ function finish(instant){
  show('fin');
  if(!instant){stage.style.height=stage.offsetHeight+'px';requestAnimationFrame(function(){stage.style.flex='0 0 auto';stage.style.height='calc(min(56vw,290px) + 96px)';scr.classList.add('fin')})}
  else{stage.style.flex='0 0 auto';stage.style.height='calc(min(56vw,290px) + 96px)';scr.classList.add('fin')}
- T(function(){show('s3')},instant?0:700)}
+}
 $('skip').onclick=function(){dead=true;timers.forEach(clearTimeout);$('skip').hidden=true;finish(true)};
 if(reduce){for(var k=0;k<3;k++){var t=$('b'+k).querySelector('.txt');t.textContent=t.dataset.t}finish(true);return}
 function type(el,text,done){var i=0;el.innerHTML='<i class="cur"></i>';
