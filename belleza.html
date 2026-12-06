@@ -16,6 +16,7 @@ permalink: /belleza/
 /* Concepto: una pantalla con 3 golpes. Cada uno: texto que se teclea, motion graphic escandaloso, tachón, desaparece y nace el botón que lo resuelve. Abajo, solo la ubicación. */
 :root{--bg:#071A2E;--fg:#F2FBFB;--mut:#9DB8C8;--teal:#18C0C0;--tealL:#6FE3E3;--card:#0E2A47;--line:#1C456E;--wa:#1FA855;--warn:#FF5A4D;--display:'Fraunces',Georgia,serif;--body:'Manrope',system-ui,sans-serif}
 *{box-sizing:border-box}
+html,body{overflow-x:clip}
 body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.5;margin:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .w{max-width:520px;margin:0 auto}
 .screen{min-height:calc(100svh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px;padding-block:14px}
@@ -77,6 +78,27 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
 .loc h2{font-family:var(--display);font-size:1.5rem;margin:0 0 8px}
 .loc a{color:var(--tealL);font-weight:800}
 .fine{font-size:.75rem;color:var(--mut);margin-top:14px}
+/* Barra fija de WhatsApp: visible desde el segundo 0, flecha que señala, pulso infinito */
+.w{padding-bottom:150px}
+.wabar{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:0 max(22px,env(safe-area-inset-left,0px)) calc(18px + env(safe-area-inset-bottom,0px)) max(22px,env(safe-area-inset-right,0px));overflow:hidden;pointer-events:none;background:linear-gradient(180deg,rgba(7,26,46,0),rgba(7,26,46,.92) 38%)}
+.wabar-in{max-width:520px;margin:0 auto;padding-top:26px;pointer-events:none}
+.wa-hint{display:flex;align-items:center;justify-content:center;gap:6px;width:max-content;max-width:100%;margin:0 auto 8px;padding:4px 12px 4px 14px;border-radius:99px;background:#071A2E;border:1px solid var(--line);font-weight:800;font-size:.84rem;color:var(--fg);letter-spacing:.01em}
+.wa-hint svg{width:22px;height:22px;fill:none;stroke:#25D366;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;animation:wadown 1s ease-in-out infinite}
+@keyframes wadown{0%,100%{transform:translateY(-3px)}50%{transform:translateY(5px)}}
+.wa-cta{pointer-events:auto;position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:68px;padding:10px 16px 10px 12px;border-radius:18px;background:linear-gradient(135deg,#25D366,#1FA855);color:#04210F;text-decoration:none;box-shadow:0 8px 26px rgba(37,211,102,.45),0 0 0 3px rgba(255,255,255,.14) inset;animation:wabeat 1.5s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
+.wa-cta::before,.wa-cta::after{content:"";position:absolute;inset:0;border-radius:18px;border:3px solid rgba(37,211,102,.75);animation:waring 1.8s ease-out infinite;pointer-events:none}
+.wa-cta::after{animation-delay:.9s}
+@keyframes waring{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.07,1.4);opacity:0}}
+@keyframes wabeat{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+.wa-cta:active{transform:scale(.97);animation:none}
+.wa-ico{flex:none;width:48px;height:48px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.wa-ico svg{width:32px;height:32px;fill:#25D366}
+.wa-t{flex:1;display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.wa-t b{font-size:1.12rem;font-weight:800;color:#03200E}
+.wa-t small{font-size:.78rem;font-weight:700;color:#0A3D1C;opacity:.9}
+.wa-go{flex:none;width:34px;height:34px;border-radius:50%;background:rgba(4,33,15,.9);display:grid;place-items:center;animation:wanudge 1s ease-in-out infinite}
+.wa-go svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+@keyframes wanudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
 /* motion graphics */
 .fogc{animation:fog 2.2s ease-in-out infinite alternate}
 @keyframes fog{to{opacity:.35}}
@@ -146,9 +168,9 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
 </div>
 
 <div class="btns">
-<a class="b" id="s0" href="https://wa.me/51953358328?text=Hola%20Dr.%20Olano%2C%20quiero%20informaci%C3%B3n%20sobre%20limpieza%20facial%20%2B%20hidrofacial" target="_blank" rel="noopener">Limpieza facial + hidrofacial<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg></a>
-<a class="b" id="s1" href="https://wa.me/51953358328?text=Hola%20Dr.%20Olano%2C%20quiero%20informaci%C3%B3n%20sobre%20armonizaci%C3%B3n%20360" target="_blank" rel="noopener">Armonización 360<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg></a>
-<a class="b" id="s2" href="https://wa.me/51953358328?text=Hola%20Dr.%20Olano%2C%20quiero%20informaci%C3%B3n%20sobre%20botox" target="_blank" rel="noopener">Botox<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg></a>
+<a class="b" id="s0" data-lugar="servicio_1" href="https://wa.me/51953358328?text=Hola%20Dr.%20Olano%2C%20quiero%20informaci%C3%B3n%20sobre%20limpieza%20facial%20%2B%20hidrofacial" target="_blank" rel="noopener">Limpieza facial + hidrofacial<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg></a>
+<a class="b" id="s1" data-lugar="servicio_2" href="https://wa.me/51953358328?text=Hola%20Dr.%20Olano%2C%20quiero%20informaci%C3%B3n%20sobre%20armonizaci%C3%B3n%20360" target="_blank" rel="noopener">Armonización 360<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg></a>
+<a class="b" id="s2" data-lugar="servicio_3" href="https://wa.me/51953358328?text=Hola%20Dr.%20Olano%2C%20quiero%20informaci%C3%B3n%20sobre%20botox" target="_blank" rel="noopener">Botox<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg></a>
 </div>
 <div class="hint">Diciembre se acaba. Escríbenos hoy y pregunta por horarios.</div>
 </div>
@@ -192,11 +214,47 @@ type(t,t.dataset.t,function(){
 beat(0,function(){beat(1,function(){beat(2,function(){$('skip').hidden=true;finish(false)})})});
 })();
 </script>
+<div class="wabar" id="wabar"><div class="wabar-in">
+<div class="wa-hint" aria-hidden="true">Toca aquí para escribirnos <svg viewBox="0 0 24 24"><path d="M12 4v15M5 13l7 7 7-7"/></svg></div>
+<a class="wa-cta" id="wacta" data-lugar="barra_fija" href="https://wa.me/51953358328?text=Hola%20Dr.%20Olano%2C%20quiero%20informaci%C3%B3n%20de%20belleza" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp al consultorio del Dr. Olano">
+<span class="wa-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span>
+<span class="wa-t"><b>Escríbenos por WhatsApp</b><small>Te respondemos al instante</small></span>
+<span class="wa-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+</a></div></div>
 <script>
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="https://wa.me/"]');if(!a)return;
-try{if(window.fbq)fbq('trackCustom','BellezaDicWhatsApp',{boton:(a.textContent||'').trim().slice(0,40)})}catch(_){}
-try{if(window.gtag)gtag('event','belleza_dic_whatsapp',{boton:(a.textContent||'').trim().slice(0,40)})}catch(_){}
+/* Medición de la página de belleza. Mismo criterio que el resto de la web:
+   GA4 recibe eventos con datos neutros (sin texto médico); Meta recibe solo nombres neutros SIN parámetros (olanoMeta). */
+(function(){
+var t0=Date.now(),estado='en_curso',w=window,d=document;
+function seg(){return Math.round((Date.now()-t0)/1000)}
+function ga(n,p){try{if(w.gtag)w.gtag('event',n,p||{})}catch(_){}}
+function mt(n,std,once){try{if(w.olanoMeta)w.olanoMeta(n,!!std,!!once)}catch(_){}}
+function cl(a,b,c){try{if(w.clarity)w.clarity(a,b,c)}catch(_){}}
+/* estado de la historia: en_curso, saltada o terminada */
+var sk=d.getElementById('skip'),fin=d.getElementById('fin');
+if(sk)sk.addEventListener('click',function(){if(estado==='en_curso'){estado='saltada';ga('belleza_saltar',{segundos:seg()});cl('set','historia','saltada')}},true);
+if(fin&&w.MutationObserver)new MutationObserver(function(){if(fin.classList.contains('on')&&estado==='en_curso'){estado='terminada';ga('belleza_historia_fin',{segundos:seg()});cl('set','historia','terminada')}}).observe(fin,{attributes:true,attributeFilter:['class']});
+/* la barra se ve desde el segundo 0 */
+ga('belleza_barra_visible',{});
+/* permanencia: cuánta gente se queda */
+[5,15,30].forEach(function(s){setTimeout(function(){if(!d.hidden)ga('belleza_permanencia',{segundos:s,historia:estado})},s*1000)});
+/* llegó a la ubicación (bajó hasta el final) */
+var loc=d.querySelector('.loc'),scrolled=false;
+w.addEventListener('scroll',function(){scrolled=true},{passive:true,once:true});
+if(loc&&w.IntersectionObserver){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting&&scrolled){ga('belleza_vio_ubicacion',{segundos:seg()});io.disconnect()}},{threshold:.6});io.observe(loc)}
+/* clic a WhatsApp: barra fija o botón de servicio */
+d.addEventListener('click',function(e){
+ var a=e.target.closest&&e.target.closest('a[href^="https://wa.me/"]');if(!a)return;
+ var lugar=a.getAttribute('data-lugar')||'otro';
+ var p={lugar:lugar,historia:estado,segundos:seg()};
+ ga('clic_whatsapp',p);
+ ga('belleza_dic_whatsapp',p);
+ ga('generate_lead',{lugar:lugar});
+ mt('ContactoWhatsApp');
+ mt('Contact',true);
+ cl('set','wa_clic',lugar);cl('event','clic_whatsapp');
 },true);
+})();
 </script>
 </body>
 </html>
