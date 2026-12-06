@@ -91,6 +91,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
 @keyframes waring{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.07,1.4);opacity:0}}
 @keyframes wabeat{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
 .wa-cta:active{transform:scale(.97);animation:none}
+.wa-flash{position:absolute;inset:0;border-radius:18px;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.95),rgba(255,255,255,0) 70%);opacity:0;pointer-events:none}
 .wa-ico{flex:none;width:48px;height:48px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.18)}
 .wa-ico svg{width:32px;height:32px;fill:#25D366}
 .wa-t{flex:1;display:flex;flex-direction:column;line-height:1.15;min-width:0}
@@ -164,14 +165,9 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
 </svg>
 <div class="txt" data-t="Te ves más cansada de lo que te sientes."></div>
 </div>
-<div class="final" id="fin"><div class="docw"><img class="doc" src="/assets/categoria-estetica-v25.webp" alt="El Dr. Olano evaluando el rostro de una paciente en su consultorio" width="1280" height="720"></div><h1>Se acabó. Elige lo que necesitas:</h1><p>El Dr. Olano evalúa tu caso. Tú decides.</p></div>
+<div class="final" id="fin"><div class="docw"><img class="doc" src="/assets/categoria-estetica-v25.webp" alt="El Dr. Olano evaluando el rostro de una paciente en su consultorio" width="1280" height="720"></div><h1>Se acabó. Cuéntanos qué necesitas.</h1><p>Limpieza facial + hidrofacial · Armonización 360 · Botox</p><p>El Dr. Olano evalúa tu caso. Tú decides.</p></div>
 </div>
 
-<div class="btns">
-<a class="b" id="s0" data-lugar="servicio_1" href="https://wa.me/51953358328?text=Hola%20Dr.%20Olano%2C%20quiero%20informaci%C3%B3n%20sobre%20limpieza%20facial%20%2B%20hidrofacial" target="_blank" rel="noopener">Limpieza facial + hidrofacial<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg></a>
-<a class="b" id="s1" data-lugar="servicio_2" href="https://wa.me/51953358328?text=Hola%20Dr.%20Olano%2C%20quiero%20informaci%C3%B3n%20sobre%20armonizaci%C3%B3n%20360" target="_blank" rel="noopener">Armonización 360<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg></a>
-<a class="b" id="s2" data-lugar="servicio_3" href="https://wa.me/51953358328?text=Hola%20Dr.%20Olano%2C%20quiero%20informaci%C3%B3n%20sobre%20botox" target="_blank" rel="noopener">Botox<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg></a>
-</div>
 <div class="hint">Diciembre se acaba. Escríbenos hoy y pregunta por horarios.</div>
 </div>
 
@@ -189,8 +185,17 @@ var timers=[],dead=false,scr=document.querySelector('.screen'),stage=$('stage');
 function T(f,ms){timers.push(setTimeout(f,ms))}
 function show(id){$(id).classList.add('on')}
 for(var k=0;k<3;k++){var g=$('b'+k).querySelector('.gfx').cloneNode(true);g.removeAttribute('class');g.setAttribute('class','bgs');$('b'+k).insertBefore(g,$('b'+k).firstChild)}
+/* Fusión: cada idea vuela al botón de WhatsApp y este la absorbe (se estira, se aplasta y destella). El texto del botón no cambia. */
+function absorb(k){
+ var bar=document.querySelector('.wabar-in'),flash=document.querySelector('.wa-flash');
+ if(reduce||!bar||!bar.animate)return;
+ bar.animate([{transform:'scale(1,1)'},{transform:'scale('+(1.05+k*.01)+','+(.84-k*.02)+')',offset:.25},{transform:'scale(.97,'+(1.16+k*.03)+')',offset:.5},{transform:'scale(1.02,.95)',offset:.75},{transform:'scale(1,1)'}],{duration:620,easing:'ease-out',transformOrigin:'50% 100%'});
+ if(flash)flash.animate([{opacity:0},{opacity:.55+k*.15,offset:.3},{opacity:0}],{duration:620});
+ var cta=$('wacta');
+ if(cta&&cta.animate)cta.animate([{filter:'brightness(1)'},{filter:'brightness('+(1.25+k*.15)+') saturate(1.2)',offset:.3},{filter:'brightness(1)'}],{duration:620});
+}
 function finish(instant){
- for(var k=0;k<3;k++){$('b'+k).classList.remove('on');show('s'+k)}
+ for(var k=0;k<3;k++){$('b'+k).classList.remove('on')}
  show('fin');
  if(!instant){stage.style.height=stage.offsetHeight+'px';requestAnimationFrame(function(){stage.style.flex='0 0 auto';stage.style.height='calc(min(56vw,290px) + 96px)';scr.classList.add('fin')})}
  else{stage.style.flex='0 0 auto';stage.style.height='calc(min(56vw,290px) + 96px)';scr.classList.add('fin')}
@@ -204,11 +209,11 @@ type(t,t.dataset.t,function(){
  b.classList.add('pop');
  T(function(){b.classList.add('cut')},1400);
  T(function(){
-  var a=b.getBoundingClientRect(),c=$('s'+k).getBoundingClientRect();
+  var a=b.getBoundingClientRect(),c=$('wacta').getBoundingClientRect();
   var dx=(c.left+c.width/2)-(a.left+a.width/2),dy=(c.top+c.height/2)-(a.top+a.height/2);
   b.style.transition='transform .75s cubic-bezier(.55,0,.3,1),opacity .75s ease-in';
   b.style.transform='translate('+dx+'px,'+dy+'px) scale(.12)';b.style.opacity='0';
-  T(function(){show('s'+k)},560)},2000);
+  T(function(){absorb(k)},700)},2000);
  T(function(){b.classList.remove('on');next()},2900);
 })}
 beat(0,function(){beat(1,function(){beat(2,function(){$('skip').hidden=true;finish(false)})})});
@@ -219,7 +224,7 @@ beat(0,function(){beat(1,function(){beat(2,function(){$('skip').hidden=true;fini
 <a class="wa-cta" id="wacta" data-lugar="barra_fija" href="https://wa.me/51953358328?text=Hola%20Dr.%20Olano%2C%20quiero%20informaci%C3%B3n%20de%20belleza" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp al consultorio del Dr. Olano">
 <span class="wa-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span>
 <span class="wa-t"><b>Escríbenos por WhatsApp</b><small>Te respondemos al instante</small></span>
-<span class="wa-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+<i class="wa-flash" aria-hidden="true"></i><span class="wa-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
 </a></div></div>
 <script>
 /* Medición de la página de belleza. Mismo criterio que el resto de la web:
