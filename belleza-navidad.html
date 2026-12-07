@@ -105,7 +105,7 @@ h1 em{font-style:normal;color:var(--gold);text-shadow:0 0 22px rgba(255,211,107,
 <p class="fine">Descuento sujeto a evaluación médica. Solo mayores de 18 años. Todo procedimiento tiene riesgos, que se explican en la evaluación médica. Cada caso es distinto y los resultados no se garantizan.</p>
 </div>
 
-<div class="alert" id="alert" role="alert"><b>¡Último minuto!</b><br>Escríbenos ahora y te sumamos 5 % más: <b>25 % en total</b></div>
+<div class="alert" id="alert" role="alert"><b>¡Subió tu descuento!</b><br>Escríbenos ahora y te sumamos 5 % más: <b>25 % en total</b></div>
 <div class="wabar" id="wabar"><div class="wabar-in">
 <div class="wa-hint" aria-hidden="true"><span id="wah">Toca aquí para pedir tu 20 %</span> <svg viewBox="0 0 24 24"><path d="M12 4v15M5 13l7 7 7-7"/></svg></div>
 <a class="wa-cta" id="wacta" data-lugar="navidad_barra" href="https://wa.me/51953358328?text=Hola%20Dr.%20Olano%2C%20quiero%20mi%2020%25%20de%20descuento%20navide%C3%B1o" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp al consultorio del Dr. Olano para pedir el 20 por ciento de descuento navideño">
@@ -136,9 +136,9 @@ function draw(){if(!run)return;x.clearRect(0,0,W,H);
 draw();
 })();
 /* Cuenta regresiva de 5 min desde que la persona entra (se guarda en el aparato: refrescar no la reinicia).
-   Minutos 5 a 1: 20 %. Último minuto: aviso y 5 % más (25 %). Al terminar: vuelve el 20 % sin cuenta. */
+   Primeros 30 s: 20 %. A los 30 s: aviso y 5 % más (25 %) hasta que termine la cuenta. Al terminar: vuelve el 20 % sin cuenta. */
 (function(){
-var DUR=300,LAST=60,d=document,w=window,K='olano_nav_t0',t0=Date.now();
+var DUR=300,BON=30,d=document,w=window,K='olano_nav_t0',t0=Date.now();
 try{var v=parseInt(localStorage.getItem(K),10);if(v>0)t0=v;else localStorage.setItem(K,String(t0))}catch(e){}
 var cd=d.getElementById('cd'),cdt=d.getElementById('cdt'),cds=d.getElementById('cds'),seal=d.getElementById('seal'),sn=d.getElementById('sealn'),ss=d.getElementById('seals'),prog=d.getElementById('prog'),al=d.getElementById('alert'),wab=d.getElementById('wab'),wah=d.getElementById('wah'),cta=d.getElementById('wacta');
 w.__navOferta=20;
@@ -148,7 +148,7 @@ var stage=0;
 function tick(){
  var rem=DUR-Math.floor((Date.now()-t0)/1000);
  if(rem>0){cd.hidden=false;prog.style.width=(rem/DUR*100)+'%';var m=Math.floor(rem/60),s=rem%60;cdt.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s;
-  if(rem<=LAST){if(stage<2){stage=2;pct(25,' (oferta último minuto)');ss.textContent='Último minuto';cd.classList.add('last');cds.innerHTML='¡+5 % extra!<br>termina en';al.classList.add('on');setTimeout(function(){al.classList.remove('on')},6000);try{if(w.gtag)w.gtag('event','navidad_ultimo_minuto',{})}catch(e){}if(navigator.vibrate)try{navigator.vibrate([200,100,200])}catch(e){}}}
+  if(DUR-rem>=BON){if(stage<2){stage=2;pct(25,' (bono a los 30 segundos)');ss.textContent='Bono activo';cd.classList.add('last');cds.innerHTML='¡+5 % extra!<br>termina en';al.classList.add('on');setTimeout(function(){al.classList.remove('on')},6000);try{if(w.gtag)w.gtag('event','navidad_ultimo_minuto',{})}catch(e){}if(navigator.vibrate)try{navigator.vibrate([200,100,200])}catch(e){}}}
   else if(stage<1){stage=1}
  }else{
   if(stage!==3){stage=3;cd.hidden=true;cd.classList.remove('last');al.classList.remove('on');pct(20);ss.textContent='Dcto. Navidad'}
