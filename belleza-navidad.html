@@ -19,29 +19,38 @@ permalink: /belleza-navidad/
 html,body{overflow-x:clip}
 body{margin:0;background:radial-gradient(120% 80% at 50% 0%,#0F3558 0%,#071A2E 55%,#040E1A 100%) fixed;color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.5;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
-.lights{position:fixed;left:0;right:0;top:0;height:54px;z-index:6;pointer-events:none;background:url(/assets/navidad-guirnalda.webp) repeat-x 0 0/auto 54px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45));animation:glow 2.4s ease-in-out infinite}
+.lights{position:fixed;left:0;right:0;top:0;height:38px;z-index:6;pointer-events:none;background:url(/assets/navidad-guirnalda.webp) repeat-x 0 0/auto 38px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45));animation:glow 2.4s ease-in-out infinite}
 @keyframes glow{0%,100%{filter:drop-shadow(0 4px 8px rgba(0,0,0,.45)) brightness(1)}50%{filter:drop-shadow(0 0 12px rgba(255,211,107,.7)) brightness(1.25)}}
-.w{max-width:520px;margin:0 auto;padding:62px 0 170px;position:relative;z-index:2;text-align:center}
+.w{max-width:520px;margin:0 auto;padding:112px 0 150px;position:relative;z-index:2;text-align:center}
 .brand{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--tealL)}
 .tag{display:inline-block;margin:14px 0 6px;padding:5px 14px;border-radius:99px;background:linear-gradient(135deg,var(--red),var(--redD));color:#fff;font-weight:800;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 4px 16px rgba(214,40,57,.45)}
-h1{font-family:var(--display);font-weight:800;font-size:clamp(2rem,9.5vw,2.9rem);line-height:1.05;margin:6px 0 0}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(1.9rem,9vw,2.6rem);line-height:1.04;margin:0}
 h1 em{font-style:normal;color:var(--gold);text-shadow:0 0 22px rgba(255,211,107,.45)}
-.sub{margin:10px auto 0;color:var(--mut);font-size:1rem;max-width:30ch}
-.photo{position:relative;width:min(68vw,300px);margin:18px auto 0}
+.sub{margin:12px auto 0;color:var(--mut);font-size:.95rem;font-weight:700}
+.photo{position:relative;width:min(80vw,340px);margin:34px auto 0}
 .photo .fr{border-radius:26px;overflow:hidden;border:3px solid var(--gold);box-shadow:0 18px 44px rgba(0,0,0,.5),0 0 0 6px rgba(255,211,107,.12);background:#fff;aspect-ratio:4/5}
 .photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
-.seal{position:absolute;right:-14px;top:-16px;width:112px;height:112px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ef4756,var(--red) 55%,var(--redD));border:3px dashed var(--gold);display:grid;place-items:center;transform:rotate(12deg);box-shadow:0 10px 26px rgba(214,40,57,.55);animation:pulse 1.8s ease-in-out infinite}
+.seal{position:absolute;right:-20px;top:-30px;width:108px;height:108px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ef4756,var(--red) 55%,var(--redD));border:3px dashed var(--gold);display:grid;place-items:center;transform:rotate(12deg);box-shadow:0 10px 26px rgba(214,40,57,.55);animation:pulse 1.8s ease-in-out infinite}
 .seal b{display:block;font-family:var(--display);font-size:2.3rem;line-height:.9;color:#fff}
 .seal span{display:block;font-weight:800;font-size:.62rem;letter-spacing:.1em;color:var(--gold);margin-top:3px;text-transform:uppercase}
 @keyframes pulse{0%,100%{transform:rotate(12deg) scale(1);box-shadow:0 10px 26px rgba(214,40,57,.55),0 0 0 0 rgba(255,211,107,.8)}50%{transform:rotate(12deg) scale(1.2);box-shadow:0 10px 36px rgba(214,40,57,.8),0 0 0 22px rgba(255,211,107,0)}}
 .seal{animation-duration:1.05s}
-.cd{display:inline-flex;align-items:center;gap:8px;margin:12px auto 0;padding:7px 16px;border-radius:14px;background:rgba(4,14,26,.75);border:2px solid var(--gold);font-weight:800;color:var(--gold)}
-.cd svg{width:20px;height:20px;fill:none;stroke:var(--gold);stroke-width:2.4;stroke-linecap:round}
-.cd .t{font-family:var(--display);font-size:1.7rem;line-height:1;color:#fff;min-width:3.3ch;font-variant-numeric:tabular-nums}
-.cd small{font-size:.74rem;font-weight:700;color:var(--mut);text-align:left;line-height:1.2}
-.cd.last{border-color:#ff4d5e;background:rgba(214,40,57,.85);animation:blinkr .7s ease-in-out infinite}.cd.last .t{color:#fff}.cd.last small{color:#fff}
-@keyframes blinkr{50%{box-shadow:0 0 0 8px rgba(255,77,94,.35)}}
-.alert{position:fixed;left:50%;top:64px;transform:translate(-50%,-30px);z-index:60;width:min(92vw,440px);padding:12px 16px;border-radius:16px;background:linear-gradient(135deg,#d62839,#a31a29);border:2px solid var(--gold);color:#fff;font-weight:800;text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .35s,transform .45s cubic-bezier(.2,1.6,.4,1)}
+.seal2{position:absolute;left:-18px;top:46%;width:78px;height:78px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#f0a92e);color:#7a0f1b;display:grid;place-items:center;transform:rotate(-12deg);border:3px solid #fff;box-shadow:0 8px 22px rgba(0,0,0,.5);animation:pulse2 1.3s ease-in-out infinite}
+.seal2 b{display:block;font-family:var(--display);font-size:1.55rem;line-height:.9}.seal2 span{display:block;font-size:.55rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+@keyframes pulse2{0%,100%{transform:rotate(-12deg) scale(1)}50%{transform:rotate(-12deg) scale(1.15)}}
+.strip{position:absolute;left:50%;bottom:-16px;transform:translateX(-50%);white-space:nowrap;padding:7px 18px;border-radius:99px;background:linear-gradient(135deg,var(--red),var(--redD));border:3px solid var(--gold);color:#fff;font-weight:800;font-size:.9rem;letter-spacing:.05em;text-transform:uppercase;box-shadow:0 8px 22px rgba(214,40,57,.6)}
+.strip em{font-style:normal;color:var(--gold);font-family:var(--display);font-size:1.15rem}
+.cdbar{position:fixed;left:0;right:0;top:38px;z-index:7;background:linear-gradient(180deg,#d62839,#a31a29);border-bottom:3px solid var(--gold);box-shadow:0 8px 22px rgba(0,0,0,.5);color:#fff;text-align:center;padding:5px 12px 0}
+.cdbar[hidden]{display:none}
+.cdr{display:flex;align-items:center;justify-content:center;gap:10px;max-width:520px;margin:0 auto}
+.cdr svg{width:26px;height:26px;fill:none;stroke:var(--gold);stroke-width:2.4;stroke-linecap:round;flex:none}
+.cdr small{font-size:.74rem;font-weight:800;line-height:1.1;text-align:left;text-transform:uppercase;letter-spacing:.04em}
+.cdr .t{font-family:var(--display);font-size:2.3rem;line-height:1;font-variant-numeric:tabular-nums;color:#fff;text-shadow:0 0 14px rgba(255,211,107,.8);letter-spacing:.02em}
+.prog{display:block;height:5px;margin:4px -12px 0;background:var(--gold);width:100%;transform-origin:left;transition:width 1s linear}
+.cdbar.last{animation:blinkb .6s ease-in-out infinite}
+@keyframes blinkb{50%{filter:brightness(1.35)}}
+.wa-cta .bdg{flex:none;padding:3px 9px;border-radius:99px;background:var(--red);color:#fff;font-weight:800;font-size:.8rem}
+.alert{position:fixed;left:50%;top:112px;transform:translate(-50%,-30px);z-index:60;width:min(92vw,440px);padding:12px 16px;border-radius:16px;background:linear-gradient(135deg,#d62839,#a31a29);border:2px solid var(--gold);color:#fff;font-weight:800;text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .35s,transform .45s cubic-bezier(.2,1.6,.4,1)}
 .alert.on{opacity:1;transform:translate(-50%,0)}.alert b{color:var(--gold);font-size:1.15rem}
 
 .who{margin-top:14px;font-weight:800;color:var(--fg)}
@@ -65,7 +74,7 @@ h1 em{font-style:normal;color:var(--gold);text-shadow:0 0 22px rgba(255,211,107,
 .wa-ico{flex:none;width:48px;height:48px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.18)}
 .wa-ico svg{width:32px;height:32px;fill:#25D366}
 .wa-t{flex:1;display:flex;flex-direction:column;line-height:1.15;min-width:0}
-.wa-t b{font-size:1.1rem;font-weight:800;color:#03200E}
+.wa-t b{font-size:1rem;white-space:nowrap;font-weight:800;color:#03200E}
 .wa-t small{font-size:.78rem;font-weight:700;color:#0A3D1C;opacity:.9}
 .wa-go{flex:none;width:34px;height:34px;border-radius:50%;background:rgba(4,33,15,.9);display:grid;place-items:center;animation:wanudge 1s ease-in-out infinite}
 .wa-go svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
@@ -77,17 +86,17 @@ h1 em{font-style:normal;color:var(--gold);text-shadow:0 0 22px rgba(255,211,107,
 <canvas id="snow" aria-hidden="true"></canvas>
 <div class="lights" aria-hidden="true" id="lights"></div>
 
+<div class="cdbar" id="cd" hidden><div class="cdr"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 3h6"/></svg><small id="cds">Oferta de Navidad<br>termina en</small><span class="t" id="cdt" aria-live="off">05:00</span></div><i class="prog" id="prog"></i></div>
+
 <div class="w">
-<div class="brand">Dr. Olano · Medicina estética · Carabayllo</div>
-<span class="tag">Regalo de Navidad</span>
 <h1><em>20 %</em> de descuento en cualquier servicio</h1>
-<p class="sub">Escríbenos por WhatsApp y el Dr. Olano evalúa tu caso. Tú decides.</p>
-<div class="cd" id="cd" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 3h6"/></svg><span class="t" id="cdt">05:00</span><small id="cds">tu oferta<br>termina en</small></div>
 <div class="photo">
 <div class="fr"><img src="/assets/dr-olano-hero-v22.webp" alt="Dr. Olano, médico cirujano y medicina estética en Carabayllo" width="1122" height="1402" fetchpriority="high"></div>
-<div class="seal" id="seal" aria-label="20 por ciento de descuento"><div><b id="sealn">20%</b><span id="seals">Dcto. Navidad</span></div></div>
+<div class="seal" id="seal" aria-label="20 por ciento de descuento"><div><b class="pn" id="sealn">20%</b><span id="seals">Dcto. Navidad</span></div></div>
+<div class="seal2" aria-hidden="true"><div><b class="pn">20%</b><span>Dcto.</span></div></div>
+<div class="strip" aria-hidden="true"><em class="pn">20%</em> OFF · Dr. Olano</div>
 </div>
-<div class="who">Dr. Olano<small>Médico cirujano · Medicina estética</small></div>
+<p class="sub">Escríbenos y el Dr. Olano evalúa tu caso.</p>
 </div>
 
 <div class="loc">
@@ -101,8 +110,8 @@ h1 em{font-style:normal;color:var(--gold);text-shadow:0 0 22px rgba(255,211,107,
 <div class="wa-hint" aria-hidden="true"><span id="wah">Toca aquí para pedir tu 20 %</span> <svg viewBox="0 0 24 24"><path d="M12 4v15M5 13l7 7 7-7"/></svg></div>
 <a class="wa-cta" id="wacta" data-lugar="navidad_barra" href="https://wa.me/51953358328?text=Hola%20Dr.%20Olano%2C%20quiero%20mi%2020%25%20de%20descuento%20navide%C3%B1o" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp al consultorio del Dr. Olano para pedir el 20 por ciento de descuento navideño">
 <span class="wa-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span>
-<span class="wa-t"><b id="wab">Quiero mi 20 % por WhatsApp</b><small>Te respondemos al instante</small></span>
-<span class="wa-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+<span class="wa-t"><b id="wab">Pedir mi descuento</b><small>Te respondemos al instante</small></span>
+<span class="bdg pn">20%</span><span class="wa-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
 </a></div></div>
 
 <script>
@@ -131,15 +140,15 @@ draw();
 (function(){
 var DUR=300,LAST=60,d=document,w=window,K='olano_nav_t0',t0=Date.now();
 try{var v=parseInt(localStorage.getItem(K),10);if(v>0)t0=v;else localStorage.setItem(K,String(t0))}catch(e){}
-var cd=d.getElementById('cd'),cdt=d.getElementById('cdt'),cds=d.getElementById('cds'),seal=d.getElementById('seal'),sn=d.getElementById('sealn'),ss=d.getElementById('seals'),al=d.getElementById('alert'),wab=d.getElementById('wab'),wah=d.getElementById('wah'),cta=d.getElementById('wacta');
+var cd=d.getElementById('cd'),cdt=d.getElementById('cdt'),cds=d.getElementById('cds'),seal=d.getElementById('seal'),sn=d.getElementById('sealn'),ss=d.getElementById('seals'),prog=d.getElementById('prog'),al=d.getElementById('alert'),wab=d.getElementById('wab'),wah=d.getElementById('wah'),cta=d.getElementById('wacta');
 w.__navOferta=20;
-function pct(n,msg){w.__navOferta=n;sn.textContent=n+'%';seal.setAttribute('aria-label',n+' por ciento de descuento');wab.textContent='Quiero mi '+n+' % por WhatsApp';wah.textContent='Toca aquí para pedir tu '+n+' %';
+function pct(n,msg){w.__navOferta=n;[].forEach.call(d.querySelectorAll('.pn'),function(e){e.textContent=n+'%'});seal.setAttribute('aria-label',n+' por ciento de descuento');wab.textContent='Pedir mi descuento';wah.textContent='Toca aquí para pedir tu '+n+' %';
  cta.href='https://wa.me/51953358328?text='+encodeURIComponent('Hola Dr. Olano, quiero mi '+n+'% de descuento navideño'+(msg||''))}
 var stage=0;
 function tick(){
  var rem=DUR-Math.floor((Date.now()-t0)/1000);
- if(rem>0){cd.hidden=false;var m=Math.floor(rem/60),s=rem%60;cdt.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s;
-  if(rem<=LAST){if(stage<2){stage=2;pct(25,' (oferta último minuto)');ss.textContent='Último minuto';cd.classList.add('last');cds.innerHTML='+5 % extra<br>termina en';al.classList.add('on');setTimeout(function(){al.classList.remove('on')},6000);try{if(w.gtag)w.gtag('event','navidad_ultimo_minuto',{})}catch(e){}if(navigator.vibrate)try{navigator.vibrate([200,100,200])}catch(e){}}}
+ if(rem>0){cd.hidden=false;prog.style.width=(rem/DUR*100)+'%';var m=Math.floor(rem/60),s=rem%60;cdt.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+  if(rem<=LAST){if(stage<2){stage=2;pct(25,' (oferta último minuto)');ss.textContent='Último minuto';cd.classList.add('last');cds.innerHTML='¡+5 % extra!<br>termina en';al.classList.add('on');setTimeout(function(){al.classList.remove('on')},6000);try{if(w.gtag)w.gtag('event','navidad_ultimo_minuto',{})}catch(e){}if(navigator.vibrate)try{navigator.vibrate([200,100,200])}catch(e){}}}
   else if(stage<1){stage=1}
  }else{
   if(stage!==3){stage=3;cd.hidden=true;cd.classList.remove('last');al.classList.remove('on');pct(20);ss.textContent='Dcto. Navidad'}
